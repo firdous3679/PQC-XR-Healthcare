@@ -9,6 +9,7 @@ from .environment import capture_environment, write_environment_artifacts
 from .microbench import run_microbenchmark
 from .oqs_discovery import assert_required_mechanisms, discover_mechanisms, write_mechanism_artifacts
 from .run import configure_logging, configure_oqs_environment, make_run_context
+from .secure_channel import run_secure_channel_benchmark
 from .workload import write_workload_artifacts
 
 
@@ -91,6 +92,27 @@ def cmd_workload(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_secure_channel(args: argparse.Namespace) -> int:
+    config, run_context = _common_setup(args.config, "secure-channel")
+    environment = capture_environment(config, run_context)
+    write_environment_artifacts(config, run_context, environment)
+    handshake_df, frame_df = run_secure_channel_benchmark(
+        config,
+        run_context,
+        handshake_iterations=args.handshake_iterations,
+        handshake_warmup=args.handshake_warmup,
+    )
+    print(f"handshake_rows={len(handshake_df)}")
+    print(f"per_frame_rows={len(frame_df)}")
+    print(f"wrote {Path(config.paper_dir / 'handshake_costs.csv')}")
+    print(f"wrote {Path(config.paper_dir / 'handshake_costs.tex')}")
+    print(f"wrote {Path(config.paper_dir / 'per_frame_crypto_costs.csv')}")
+    print(f"wrote {Path(config.paper_dir / 'per_frame_crypto_costs.tex')}")
+    print(f"wrote {Path(config.paper_dir / 'RESULTS.md')}")
+    print(f"run_id={run_context.run_id}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="PQC XR healthcare measurement harness")
     parent = argparse.ArgumentParser(add_help=False)
@@ -126,6 +148,25 @@ def build_parser() -> argparse.ArgumentParser:
         help="Generate Phase 2a synthetic workload manifest without storing payload bytes",
     )
     workload_parser.set_defaults(func=cmd_workload)
+
+    secure_channel_parser = subparsers.add_parser(
+        "secure-channel",
+        parents=[parent],
+        help="Run Phase 2 session-establishment and AEAD workload measurements",
+    )
+    secure_channel_parser.add_argument(
+        "--handshake-iterations",
+        type=int,
+        default=None,
+        help="Timed handshakes per condition/security level; must be >= 1000",
+    )
+    secure_channel_parser.add_argument(
+        "--handshake-warmup",
+        type=int,
+        default=None,
+        help="Warmup handshakes discarded before timing",
+    )
+    secure_channel_parser.set_defaults(func=cmd_secure_channel)
 
     return parser
 

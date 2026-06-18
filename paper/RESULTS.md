@@ -27,3 +27,27 @@ All Phase 1 timing values are empirical per-operation primitive costs measured w
 - ML-DSA-87 keygen: p50=0.070375 ms, p95=0.079083 ms, p99=0.098726 ms (N=1000, mean=0.069982 ms, std=0.007002 ms, CV=0.1000).
 - ML-DSA-87 sign: p50=0.157938 ms, p95=0.373381 ms, p99=0.509475 ms (N=1000, mean=0.187800 ms, std=0.097411 ms, CV=0.5187).
 - ML-DSA-87 verify: p50=0.070375 ms, p95=0.079837 ms, p99=0.087860 ms (N=1000, mean=0.070327 ms, std=0.005897 ms, CV=0.0838).
+
+## Phase 2 Secure Channel
+
+Phase 2 composes session-establishment and AEAD data-protection paths over the Phase 2a synthetic workload. These values remain cryptographic/channel-processing costs only; they are not physical headset motion-to-photon measurements.
+
+- classical L1_L2 handshake: p50=0.596062 ms, p95=0.745850 ms, p99=0.814161 ms (N=1000, handshake bytes=128).
+- classical L3 handshake: p50=0.604187 ms, p95=0.641302 ms, p99=0.664611 ms (N=1000, handshake bytes=128).
+- classical L5 handshake: p50=0.604291 ms, p95=0.642683 ms, p99=0.665127 ms (N=1000, handshake bytes=128).
+- hybrid L1_L2 handshake: p50=0.532208 ms, p95=0.690588 ms, p99=0.786182 ms (N=1000, handshake bytes=4052).
+- hybrid L3 handshake: p50=0.610375 ms, p95=0.835394 ms, p99=0.974322 ms (N=1000, handshake bytes=5645).
+- hybrid L5 handshake: p50=0.701105 ms, p95=0.890554 ms, p99=1.023657 ms (N=1000, handshake bytes=7827).
+- pqc L1_L2 handshake: p50=0.140458 ms, p95=0.266968 ms, p99=0.353215 ms (N=1000, handshake bytes=3988).
+- pqc L3 handshake: p50=0.208251 ms, p95=0.406346 ms, p99=0.482464 ms (N=1000, handshake bytes=5581).
+- pqc L5 handshake: p50=0.308729 ms, p95=0.542166 ms, p99=0.696091 ms (N=1000, handshake bytes=7763).
+
+- classical L1_L2 AEAD over workload: round-trip p50=0.001292 ms, p95=0.001625 ms, p99=0.002125 ms (N=56018 messages, overhead=28.00 B/message).
+- classical L3 AEAD over workload: round-trip p50=0.001334 ms, p95=0.001625 ms, p99=0.002083 ms (N=56018 messages, overhead=28.00 B/message).
+- classical L5 AEAD over workload: round-trip p50=0.001333 ms, p95=0.001542 ms, p99=0.002000 ms (N=56018 messages, overhead=28.00 B/message).
+- hybrid L1_L2 AEAD over workload: round-trip p50=0.001334 ms, p95=0.001667 ms, p99=0.002084 ms (N=56018 messages, overhead=28.00 B/message).
+- hybrid L3 AEAD over workload: round-trip p50=0.001375 ms, p95=0.001584 ms, p99=0.002042 ms (N=56018 messages, overhead=28.00 B/message).
+- hybrid L5 AEAD over workload: round-trip p50=0.001333 ms, p95=0.001542 ms, p99=0.002041 ms (N=56018 messages, overhead=28.00 B/message).
+- pqc L1_L2 AEAD over workload: round-trip p50=0.001333 ms, p95=0.001542 ms, p99=0.002042 ms (N=56018 messages, overhead=28.00 B/message).
+- pqc L3 AEAD over workload: round-trip p50=0.001292 ms, p95=0.001542 ms, p99=0.002000 ms (N=56018 messages, overhead=28.00 B/message).
+- pqc L5 AEAD over workload: round-trip p50=0.001333 ms, p95=0.001750 ms, p99=0.002583 ms (N=56018 messages, overhead=28.00 B/message).

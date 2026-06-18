@@ -94,6 +94,22 @@ Generated Phase 2a paper artifacts:
 - `paper/WORKLOAD_MANIFEST.tex`
 - `paper/WORKLOAD.md`
 
+Run Phase 2 secure-channel measurements:
+
+```bash
+OQS_INSTALL_PATH="$(pwd)/.local/oqs" PATH="$(pwd)/.venv/bin:$PATH" \
+  .venv/bin/python -m pqcxr_harness secure-channel --config configs/default.yaml
+```
+
+Generated Phase 2 paper artifacts:
+
+- `paper/handshake_costs.csv`
+- `paper/handshake_costs.tex`
+- `paper/per_frame_crypto_costs.csv`
+- `paper/per_frame_crypto_costs.tex`
+- `paper/per_frame_crypto_raw_samples.csv`
+- `paper/RESULTS.md`
+
 ## Framing Guardrail
 
 The harness treats display and tracking latency as a configurable literature-derived constant. It does not measure physical headset motion-to-photon latency. Later phases will report modeled motion-to-photon budget outcomes as:

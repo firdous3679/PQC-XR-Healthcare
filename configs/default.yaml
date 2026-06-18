@@ -111,3 +111,21 @@ workload:
       reauth_interval_s: 300.0
       target_size_bytes: 512
       citation_placeholder: "Session authentication/re-authentication cadence; replace with final protocol citation."
+
+secure_channel:
+  conditions:
+    - classical
+    - pqc
+    - hybrid
+  security_levels:
+    - L1_L2
+    - L3
+    - L5
+  handshake_iterations: 1000
+  handshake_warmup_iterations: 100
+  per_message_signing: false
+  aead:
+    algorithm: AESGCM
+    key_bytes: 32
+    nonce_bytes: 12
+    tag_bytes: 16

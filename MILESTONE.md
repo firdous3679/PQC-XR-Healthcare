@@ -126,3 +126,46 @@ Open issues:
 - Citation placeholders remain in `paper/WORKLOAD.md` and the YAML config; they must be replaced during the manuscript citation pass.
 - Imaging payloads are implemented but disabled in the default manifest to keep the Phase 2a baseline focused on pose, interaction, twin-delta, and auth traffic.
 - Phase 2 must consume this stream API directly for secure-channel and per-frame crypto measurements.
+
+## Phase 2 - Secure Channel & Per-Frame Crypto Model
+
+Date: 2026-06-18
+
+Built:
+
+- Added a composed secure-channel benchmark for `classical`, `pqc`, and `hybrid` conditions across `L1_L2`, `L3`, and `L5`.
+- Modeled session establishment as ephemeral key exchange plus signature authentication, with long-term signing keys generated outside the timed region.
+- Used X25519+Ed25519 for classical, ML-KEM+ML-DSA for PQC, and X25519+ML-KEM+ML-DSA for hybrid.
+- Consumed the Phase 2a workload stream directly for AES-GCM data protection; no new payloads are invented in the secure-channel path.
+- Recorded handshake tail statistics and per-message AES-GCM encrypt/decrypt/round-trip statistics, including raw per-message samples and byte overhead.
+- Kept per-message signing disabled in the default config; byte overhead is therefore nonce plus GCM tag.
+
+Headline Phase 2 results:
+
+- Handshake timing samples: N=1000 per condition/security level after 100 discarded warmup handshakes.
+- Per-message AEAD samples: N=56,018 workload messages per condition/security level.
+- PQC L3 handshake: p50=0.208251 ms, p95=0.406346 ms, p99=0.482464 ms; handshake bytes=5,581.
+- Hybrid L3 handshake: p50=0.610375 ms, p95=0.835394 ms, p99=0.974322 ms; handshake bytes=5,645.
+- Highest handshake p99 observed: hybrid L5 at 1.023658 ms; handshake bytes=7,827.
+- Maximum AES-GCM workload round-trip p99 observed: 0.002583 ms over 56,018 messages.
+- Per-message byte overhead with default AES-GCM mode: 28.00 B/message.
+
+Tests:
+
+- `OQS_INSTALL_PATH=/Users/firdous/Documents/PQC-XR-Healthcare/.local/oqs PATH=/Users/firdous/Documents/PQC-XR-Healthcare/.venv/bin:$PATH .venv/bin/python -m pytest`
+- Result: 17 passed.
+
+Paper artifacts produced:
+
+- `paper/handshake_costs.csv`
+- `paper/handshake_costs.tex`
+- `paper/per_frame_crypto_costs.csv`
+- `paper/per_frame_crypto_costs.tex`
+- `paper/per_frame_crypto_raw_samples.csv`
+- `paper/RESULTS.md`
+
+Open issues:
+
+- Optional per-message signing is implemented as a configuration path but remains disabled in the default Phase 2 run.
+- The OpenSSL 3.x + oqs-provider TLS 1.3 empirical anchor remains optional and was not run in this phase.
+- These are measured channel-processing costs only; Phase 3 must combine them with configurable display/tracking, render, and network models before any 20 ms budget verdict.

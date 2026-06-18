@@ -1,0 +1,15 @@
+\begin{tabular}{lllllllll}
+\toprule
+Condition & Level & KEM & Sig & N & p50 ms & p95 ms & p99 ms & Handshake B \\
+\midrule
+classical & L1\_L2 & - & Ed25519 & 1000 & 0.596062 & 0.745850 & 0.814161 & 128 \\
+classical & L3 & - & Ed25519 & 1000 & 0.604187 & 0.641302 & 0.664611 & 128 \\
+classical & L5 & - & Ed25519 & 1000 & 0.604291 & 0.642683 & 0.665127 & 128 \\
+hybrid & L1\_L2 & ML-KEM-512 & ML-DSA-44 & 1000 & 0.532208 & 0.690588 & 0.786182 & 4052 \\
+hybrid & L3 & ML-KEM-768 & ML-DSA-65 & 1000 & 0.610375 & 0.835394 & 0.974322 & 5645 \\
+hybrid & L5 & ML-KEM-1024 & ML-DSA-87 & 1000 & 0.701105 & 0.890554 & 1.023657 & 7827 \\
+pqc & L1\_L2 & ML-KEM-512 & ML-DSA-44 & 1000 & 0.140458 & 0.266968 & 0.353215 & 3988 \\
+pqc & L3 & ML-KEM-768 & ML-DSA-65 & 1000 & 0.208251 & 0.406346 & 0.482464 & 5581 \\
+pqc & L5 & ML-KEM-1024 & ML-DSA-87 & 1000 & 0.308729 & 0.542166 & 0.696091 & 7763 \\
+\bottomrule
+\end{tabular}
