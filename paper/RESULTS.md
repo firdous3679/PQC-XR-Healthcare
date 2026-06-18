@@ -73,3 +73,15 @@ Phase 4 repeats the modeled XR budget calculation across the configured conditio
 - Matrix coverage: 9 cells, 270 sessions, 14580000 frames, and 15124860 workload messages processed.
 - Over-budget range across aggregate cells: 49.940% to 50.060%.
 - Highest modeled p99 cell: pqc L5 at 90 Hz/edge_stress with p99=23.297 ms.
+
+## Phase 5 IEEE-Ready Analysis
+
+Phase 5 derives the master table and figures from prior empirical CSV outputs. No new timing measurements are introduced in this phase.
+
+- Master table coverage: 9 rows across 3 channel conditions and 3 security levels.
+- Highest handshake p99: hybrid L5 at 1.023658 ms (N=1000 handshakes, 7827 bytes).
+- Highest recurring per-frame crypto p99: pqc L5 at 0.004375 ms (N=1620000 frames), which is 0.0219% of the 20.0 ms budget.
+- L3 modeled p99 values: classical=23.294 ms, PQC=23.293 ms, hybrid=23.293 ms.
+- L3 per-frame crypto p99 values: classical=0.003666 ms, PQC=0.003542 ms, hybrid=0.003625 ms.
+- Over-budget range across Phase 5 master rows: 49.940% to 50.060%; the configured stress profile remains near the 20 ms threshold for all conditions.
+- Largest modeled p99 row: pqc L5 at 90 Hz/edge_stress with p99=23.297 ms.

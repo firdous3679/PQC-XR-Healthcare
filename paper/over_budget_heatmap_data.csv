@@ -1,0 +1,10 @@
+condition,security_level,refresh_rate_hz,network_profile,sessions,frame_count,over_budget_percent,threshold_ms,verdict
+classical,L1_L2,90,edge_stress,30,1620000,50.03716049382716,20.0,over_20ms
+classical,L3,90,edge_stress,30,1620000,49.97753086419753,20.0,over_20ms
+classical,L5,90,edge_stress,30,1620000,50.02716049382716,20.0,over_20ms
+pqc,L1_L2,90,edge_stress,30,1620000,49.985,20.0,over_20ms
+pqc,L3,90,edge_stress,30,1620000,49.9620987654321,20.0,over_20ms
+pqc,L5,90,edge_stress,30,1620000,50.03481481481481,20.0,over_20ms
+hybrid,L1_L2,90,edge_stress,30,1620000,50.06012345679013,20.0,over_20ms
+hybrid,L3,90,edge_stress,30,1620000,50.029074074074074,20.0,over_20ms
+hybrid,L5,90,edge_stress,30,1620000,49.94037037037037,20.0,over_20ms

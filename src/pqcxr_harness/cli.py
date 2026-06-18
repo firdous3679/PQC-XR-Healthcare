@@ -4,6 +4,7 @@ import argparse
 import logging
 from pathlib import Path
 
+from .analysis import run_phase5_analysis
 from .config import load_config
 from .environment import capture_environment, write_environment_artifacts
 from .experiment_matrix import run_experiment_matrix
@@ -147,6 +148,22 @@ def cmd_matrix(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_analysis(args: argparse.Namespace) -> int:
+    config, run_context = _common_setup(args.config, "analysis")
+    environment = capture_environment(config, run_context)
+    write_environment_artifacts(config, run_context, environment)
+    outputs = run_phase5_analysis(config, run_context)
+    print(f"wrote {outputs['master_csv']}")
+    print(f"wrote {outputs['master_tex']}")
+    print(f"wrote {Path(config.paper_dir / 'latency_cdf_phase5.pdf')}")
+    print(f"wrote {Path(config.paper_dir / 'latency_tail_plot.pdf')}")
+    print(f"wrote {Path(config.paper_dir / 'crypto_overhead_by_level.pdf')}")
+    print(f"wrote {Path(config.paper_dir / 'over_budget_heatmap.pdf')}")
+    print(f"wrote {Path(config.paper_dir / 'payload_byte_overhead.pdf')}")
+    print(f"run_id={run_context.run_id}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="PQC XR healthcare measurement harness")
     parent = argparse.ArgumentParser(add_help=False)
@@ -215,6 +232,13 @@ def build_parser() -> argparse.ArgumentParser:
         help="Run Phase 4 repeated experiment matrix and coverage aggregation",
     )
     matrix_parser.set_defaults(func=cmd_matrix)
+
+    analysis_parser = subparsers.add_parser(
+        "analysis",
+        parents=[parent],
+        help="Run Phase 5 derived analysis, master table, and IEEE-sized figures",
+    )
+    analysis_parser.set_defaults(func=cmd_analysis)
 
     return parser
 

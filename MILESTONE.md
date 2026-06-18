@@ -262,3 +262,59 @@ Open issues:
 - The default Phase 4 config runs a compact 90 Hz/`edge_stress` matrix to keep the checkpoint artifact size manageable; the runner is config-driven and can expand to 72/90/120 Hz and additional network profiles for Phase 5/6.
 - The large raw frame trace is retained in the run directory and not copied into `paper/`; aggregate paper artifacts in `paper/` remain small and directly input-ready.
 - Citation placeholders remain for render/network model defaults and the display/tracking constant.
+
+## Phase 5 - Analysis & IEEE-Ready Figures and Tables
+
+Date: 2026-06-18
+
+Built:
+
+- Added a derived-analysis CLI command that reads prior phase CSV outputs and writes the Phase 5 paper artifacts without taking new timing measurements.
+- Built the master results table joining handshake cost, recurring per-frame crypto overhead, per-message byte overhead, modeled motion-to-photon budget values, over-budget percentage, and verdict.
+- Generated figure data CSVs and IEEE-sized vector PDFs for modeled latency CDF, latency tails, crypto overhead by security level, over-budget heatmap, and payload/byte-overhead comparison.
+- Updated `paper/captions.md` with self-contained captions for the new figures.
+- Updated `paper/RESULTS.md` with drop-in Phase 5 headline sentences.
+
+Headline Phase 5 results:
+
+- Default Phase 5 run id: `pqcxr-analysis-20260618T161907Z-f31fcfe9`.
+- Master table rows: 9, covering 3 channel conditions and 3 security levels.
+- Highest handshake p99: hybrid L5 at 1.023658 ms (N=1000 handshakes, 7,827 bytes).
+- Highest recurring per-frame crypto p99: PQC L5 at 0.004375 ms (N=1,620,000 frames), equal to 0.0219% of the 20.0 ms budget.
+- L3 modeled p99 values: classical 23.294 ms, PQC 23.293 ms, hybrid 23.293 ms.
+- L3 per-frame crypto p99 values: classical 0.003666 ms, PQC 0.003542 ms, hybrid 0.003625 ms.
+- Over-budget range across master rows: 49.940% to 50.060% under the configured near-threshold `edge_stress` profile.
+- Largest modeled p99 row: PQC L5 at 90 Hz/`edge_stress`, p99=23.297 ms.
+
+Tests:
+
+- `OQS_INSTALL_PATH=/Users/firdous/Documents/PQC-XR-Healthcare/.local/oqs PATH=/Users/firdous/Documents/PQC-XR-Healthcare/.venv/bin:$PATH .venv/bin/python -m pytest`
+- Result: 22 passed.
+
+Paper artifacts produced:
+
+- `paper/master_results_table.csv`
+- `paper/master_results_table.tex`
+- `paper/latency_cdf_phase5_data.csv`
+- `paper/latency_cdf_phase5.pdf`
+- `paper/latency_tail_plot_data.csv`
+- `paper/latency_tail_plot.pdf`
+- `paper/crypto_overhead_by_level_data.csv`
+- `paper/crypto_overhead_by_level.pdf`
+- `paper/over_budget_heatmap_data.csv`
+- `paper/over_budget_heatmap.pdf`
+- `paper/payload_byte_overhead_data.csv`
+- `paper/payload_byte_overhead.pdf`
+- `figures/latency_cdf_phase5.pdf`
+- `figures/latency_tail_plot.pdf`
+- `figures/crypto_overhead_by_level.pdf`
+- `figures/over_budget_heatmap.pdf`
+- `figures/payload_byte_overhead.pdf`
+- `paper/captions.md`
+- `paper/RESULTS.md`
+
+Open issues:
+
+- The over-budget heatmap currently has one refresh-rate column because the committed default Phase 4 matrix uses only 90 Hz; the plotting path is ready for 72/90/120 Hz once the config is expanded.
+- Figure captions still contain citation-sensitive wording placeholders indirectly through the workload/render/network model descriptions; Phase 6 must finalize validity and reproducibility documentation.
+- Phase 5 remains a derived analysis over the current hardware/platform run. Absolute modeled latency values are platform/config dependent; relative cryptographic overhead is the intended robust claim.

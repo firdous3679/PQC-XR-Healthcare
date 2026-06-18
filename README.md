@@ -151,6 +151,32 @@ OQS_INSTALL_PATH="$(pwd)/.local/oqs" PATH="$(pwd)/.venv/bin:$PATH" \
   .venv/bin/python scripts/aggregate_phase4.py results/<phase4-run-id>
 ```
 
+Run Phase 5 derived analysis, master table, and paper figures:
+
+```bash
+OQS_INSTALL_PATH="$(pwd)/.local/oqs" PATH="$(pwd)/.venv/bin:$PATH" \
+  .venv/bin/python -m pqcxr_harness analysis --config configs/default.yaml
+```
+
+Phase 5 introduces no new timing measurements. It reads prior phase CSV outputs, joins them into the master results table, writes data files behind each figure, and emits IEEE-sized vector PDFs.
+
+Generated Phase 5 paper artifacts:
+
+- `paper/master_results_table.csv`
+- `paper/master_results_table.tex`
+- `paper/latency_cdf_phase5_data.csv`
+- `paper/latency_cdf_phase5.pdf`
+- `paper/latency_tail_plot_data.csv`
+- `paper/latency_tail_plot.pdf`
+- `paper/crypto_overhead_by_level_data.csv`
+- `paper/crypto_overhead_by_level.pdf`
+- `paper/over_budget_heatmap_data.csv`
+- `paper/over_budget_heatmap.pdf`
+- `paper/payload_byte_overhead_data.csv`
+- `paper/payload_byte_overhead.pdf`
+- `paper/captions.md`
+- `paper/RESULTS.md`
+
 ## Framing Guardrail
 
 The harness treats display and tracking latency as a configurable literature-derived constant. It does not measure physical headset motion-to-photon latency. Later phases will report modeled motion-to-photon budget outcomes as:
