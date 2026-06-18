@@ -6,6 +6,7 @@ from pathlib import Path
 
 from .config import load_config
 from .environment import capture_environment, write_environment_artifacts
+from .microbench import run_microbenchmark
 from .oqs_discovery import assert_required_mechanisms, discover_mechanisms, write_mechanism_artifacts
 from .run import configure_logging, configure_oqs_environment, make_run_context
 
@@ -50,6 +51,30 @@ def cmd_mechanisms(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_microbench(args: argparse.Namespace) -> int:
+    config, run_context = _common_setup(args.config, "microbench")
+    environment = capture_environment(config, run_context)
+    write_environment_artifacts(config, run_context, environment)
+
+    report = discover_mechanisms(config)
+    write_mechanism_artifacts(config, run_context, report)
+    assert_required_mechanisms(report)
+
+    df = run_microbenchmark(
+        config,
+        run_context,
+        iterations=args.iterations,
+        warmup=args.warmup,
+    )
+    print(f"benchmarked_rows={len(df)}")
+    print(f"wrote {Path(config.paper_dir / 'microbench_primitives.csv')}")
+    print(f"wrote {Path(config.paper_dir / 'microbench_primitives.tex')}")
+    print(f"wrote {Path(config.paper_dir / 'RESULTS.md')}")
+    print(f"wrote {Path(config.paper_dir / 'primitive_costs.pdf')}")
+    print(f"run_id={run_context.run_id}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="PQC XR healthcare measurement harness")
     parent = argparse.ArgumentParser(add_help=False)
@@ -69,6 +94,15 @@ def build_parser() -> argparse.ArgumentParser:
         help="Print and persist enabled OQS mechanisms required by the study",
     )
     mechanisms_parser.set_defaults(func=cmd_mechanisms)
+
+    microbench_parser = subparsers.add_parser(
+        "microbench",
+        parents=[parent],
+        help="Run Phase 1 primitive microbenchmarks and write paper artifacts",
+    )
+    microbench_parser.add_argument("--iterations", type=int, default=None, help="Timed iterations per operation; must be >= 1000")
+    microbench_parser.add_argument("--warmup", type=int, default=None, help="Warmup iterations discarded before timing")
+    microbench_parser.set_defaults(func=cmd_microbench)
 
     return parser
 

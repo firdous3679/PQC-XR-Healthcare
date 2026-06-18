@@ -61,6 +61,25 @@ Generated Phase 0 paper artifacts:
 - `paper/oqs_mechanisms.csv`
 - `paper/oqs_mechanisms.json`
 
+Run Phase 1 primitive correctness tests and microbenchmarks:
+
+```bash
+OQS_INSTALL_PATH="$(pwd)/.local/oqs" PATH="$(pwd)/.venv/bin:$PATH" \
+  .venv/bin/python -m pytest
+
+OQS_INSTALL_PATH="$(pwd)/.local/oqs" PATH="$(pwd)/.venv/bin:$PATH" \
+  .venv/bin/python -m pqcxr_harness microbench --config configs/default.yaml
+```
+
+Generated Phase 1 paper artifacts:
+
+- `paper/microbench_primitives.csv`
+- `paper/microbench_raw_samples.csv`
+- `paper/microbench_primitives.tex`
+- `paper/primitive_cost_figure_data.csv`
+- `paper/primitive_costs.pdf`
+- `paper/RESULTS.md`
+
 ## Framing Guardrail
 
 The harness treats display and tracking latency as a configurable literature-derived constant. It does not measure physical headset motion-to-photon latency. Later phases will report modeled motion-to-photon budget outcomes as:

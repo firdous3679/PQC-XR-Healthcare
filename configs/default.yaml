@@ -9,7 +9,7 @@ paths:
   oqs_install_path: ".local/oqs"
 
 run:
-  run_id_prefix: "phase0"
+  run_id_prefix: "pqcxr"
   seed: 20260617
   structured_log_name: "run.jsonl"
 
@@ -61,4 +61,3 @@ measurement:
     - p50
     - p95
     - p99
-
