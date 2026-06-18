@@ -1,0 +1,82 @@
+{
+  "per_class": [
+    {
+      "count": 1897,
+      "max_size_bytes": 512,
+      "mean_size_bytes": 291.0780179230364,
+      "message_class": "interaction_event",
+      "min_size_bytes": 64,
+      "parameters": {
+        "arrival": "poisson",
+        "citation_placeholder": "Interactive medical-training event cadence and payload size; replace with final literature citation.",
+        "enabled": true,
+        "rate_per_s": 3.0,
+        "size_model": {
+          "distribution": "bounded_uniform_int",
+          "max_bytes": 512,
+          "min_bytes": 64
+        }
+      },
+      "total_bytes": 552175
+    },
+    {
+      "count": 54000,
+      "max_size_bytes": 64,
+      "mean_size_bytes": 64.0,
+      "message_class": "pose_tracking",
+      "min_size_bytes": 64,
+      "parameters": {
+        "arrival": "periodic",
+        "citation_placeholder": "XR pose/update packet sizes and refresh cadences; replace with final literature citation.",
+        "enabled": true,
+        "rate_hz": "frame_rate",
+        "target_size_bytes": 64
+      },
+      "total_bytes": 3456000
+    },
+    {
+      "count": 2,
+      "max_size_bytes": 512,
+      "mean_size_bytes": 512.0,
+      "message_class": "session_auth",
+      "min_size_bytes": 512,
+      "parameters": {
+        "arrival": "scheduled",
+        "citation_placeholder": "Session authentication/re-authentication cadence; replace with final protocol citation.",
+        "enabled": true,
+        "initial_time_s": 0.0,
+        "reauth_interval_s": 300.0,
+        "target_size_bytes": 512
+      },
+      "total_bytes": 1024
+    },
+    {
+      "count": 119,
+      "max_size_bytes": 2097152,
+      "mean_size_bytes": 123754.61344537816,
+      "message_class": "twin_asset_delta",
+      "min_size_bytes": 10240,
+      "parameters": {
+        "arrival": "periodic",
+        "citation_placeholder": "Digital-twin asset delta size/rate model; replace with final literature citation.",
+        "enabled": true,
+        "interval_s": 5.0,
+        "size_model": {
+          "distribution": "bounded_lognormal",
+          "max_bytes": 2097152,
+          "median_bytes": 65536,
+          "min_bytes": 10240,
+          "sigma": 1.0
+        }
+      },
+      "total_bytes": 14726799
+    }
+  ],
+  "refresh_rate_hz": 90.0,
+  "regeneration_note": "Payload bytes are generated procedurally from the seed and YAML parameters; generated payloads are not stored.",
+  "seed": 20260617,
+  "session_length_s": 600.0,
+  "stored_payload_bytes": 0,
+  "total_bytes": 18735998,
+  "total_message_count": 56018
+}

@@ -80,6 +80,20 @@ Generated Phase 1 paper artifacts:
 - `paper/primitive_costs.pdf`
 - `paper/RESULTS.md`
 
+Generate the Phase 2a workload manifest:
+
+```bash
+OQS_INSTALL_PATH="$(pwd)/.local/oqs" PATH="$(pwd)/.venv/bin:$PATH" \
+  .venv/bin/python -m pqcxr_harness workload --config configs/default.yaml
+```
+
+Generated Phase 2a paper artifacts:
+
+- `paper/WORKLOAD_MANIFEST.json`
+- `paper/WORKLOAD_MANIFEST.csv`
+- `paper/WORKLOAD_MANIFEST.tex`
+- `paper/WORKLOAD.md`
+
 ## Framing Guardrail
 
 The harness treats display and tracking latency as a configurable literature-derived constant. It does not measure physical headset motion-to-photon latency. Later phases will report modeled motion-to-photon budget outcomes as:

@@ -1,6 +1,6 @@
 field,value
-Run ID,pqcxr-microbench-20260618T145252Z-c52b0213
-Captured at (UTC),2026-06-18T14:52:53.043472+00:00
+Run ID,pqcxr-workload-20260618T145935Z-dbc022c1
+Captured at (UTC),2026-06-18T14:59:35.204164+00:00
 CPU,Apple M4 Max (MacBook Pro)
 Physical / logical cores,14 / 14
 RAM,36.00 GiB
@@ -12,6 +12,6 @@ OpenSSL,OpenSSL 3.6.2 7 Apr 2026 (Library: OpenSSL 3.6.2 7 Apr 2026)
 cryptography,49.0.0
 numpy / pandas / scipy,2.4.6 / 3.0.3 / 1.17.1
 matplotlib,3.11.0
-Git commit,40f571970891903682674c2fca93455dc5e0979c
+Git commit,4f83bcd617c14ce44d17a78413300b38266f3e1a
 Git dirty at capture,True
 OQS install path,/Users/firdous/Documents/PQC-XR-Healthcare/.local/oqs

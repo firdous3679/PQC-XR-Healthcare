@@ -1,0 +1,5 @@
+message_class,count,total_bytes,mean_size_bytes,min_size_bytes,max_size_bytes
+interaction_event,1897,552175,291.08,64,512
+pose_tracking,54000,3456000,64.00,64,64
+session_auth,2,1024,512.00,512,512
+twin_asset_delta,119,14726799,123754.61,10240,2097152

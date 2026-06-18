@@ -84,3 +84,45 @@ Open issues:
 - CPU pinning was not requested in the default config, so the run records `cpu_pin_status=not_requested`.
 - RSA-2048 was not included because it is optional in the study design; the Phase 1 classical baseline currently covers X25519 and Ed25519.
 - These are primitive-level costs only. Phase 2 must compose them into handshake and per-frame secure-channel paths before making any XR budget verdict.
+
+## Phase 2a - Synthetic XR-Session Workload Generator
+
+Date: 2026-06-18
+
+Built:
+
+- Added a seed-driven synthetic XR workload stream API yielding `(class, payload, scheduled_time)` messages.
+- Implemented structured payload generation for pose tracking, interaction events, twin asset deltas, optional imaging payloads, and session authentication messages.
+- Added deterministic bounded size models and arrivals from YAML parameters: periodic frame-cadence pose packets, Poisson interaction events, periodic bounded-lognormal twin deltas, optional imaging payloads, and scheduled authentication/reauthentication.
+- Wrote only seed, parameters, aggregate manifest, and paper description artifacts; generated payload bytes are not stored.
+- Added determinism tests comparing message class, scheduled time, payload size, and payload SHA-256 hash across repeated generation with the same seed.
+
+Headline Phase 2a manifest:
+
+- Seed: 20260617.
+- Session length: 600.00 s.
+- Refresh rate: 90 Hz.
+- Total messages: 56,018.
+- Total bytes: 18,735,998.
+- Pose tracking: 54,000 messages, 3,456,000 bytes.
+- Interaction events: 1,897 messages, 552,175 bytes.
+- Twin asset deltas: 119 messages, 14,726,799 bytes.
+- Session auth: 2 messages, 1,024 bytes.
+
+Tests:
+
+- `OQS_INSTALL_PATH=/Users/firdous/Documents/PQC-XR-Healthcare/.local/oqs PATH=/Users/firdous/Documents/PQC-XR-Healthcare/.venv/bin:$PATH .venv/bin/python -m pytest`
+- Result: 12 passed.
+
+Paper artifacts produced:
+
+- `paper/WORKLOAD_MANIFEST.json`
+- `paper/WORKLOAD_MANIFEST.csv`
+- `paper/WORKLOAD_MANIFEST.tex`
+- `paper/WORKLOAD.md`
+
+Open issues:
+
+- Citation placeholders remain in `paper/WORKLOAD.md` and the YAML config; they must be replaced during the manuscript citation pass.
+- Imaging payloads are implemented but disabled in the default manifest to keep the Phase 2a baseline focused on pose, interaction, twin-delta, and auth traffic.
+- Phase 2 must consume this stream API directly for secure-channel and per-frame crypto measurements.

@@ -9,6 +9,7 @@ from .environment import capture_environment, write_environment_artifacts
 from .microbench import run_microbenchmark
 from .oqs_discovery import assert_required_mechanisms, discover_mechanisms, write_mechanism_artifacts
 from .run import configure_logging, configure_oqs_environment, make_run_context
+from .workload import write_workload_artifacts
 
 
 def _common_setup(config_path: str, label: str):
@@ -75,6 +76,21 @@ def cmd_microbench(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_workload(args: argparse.Namespace) -> int:
+    config, run_context = _common_setup(args.config, "workload")
+    environment = capture_environment(config, run_context)
+    write_environment_artifacts(config, run_context, environment)
+    manifest = write_workload_artifacts(config, run_context)
+    print(f"workload_messages={manifest['total_message_count']}")
+    print(f"workload_bytes={manifest['total_bytes']}")
+    print(f"wrote {Path(config.paper_dir / 'WORKLOAD_MANIFEST.json')}")
+    print(f"wrote {Path(config.paper_dir / 'WORKLOAD_MANIFEST.csv')}")
+    print(f"wrote {Path(config.paper_dir / 'WORKLOAD_MANIFEST.tex')}")
+    print(f"wrote {Path(config.paper_dir / 'WORKLOAD.md')}")
+    print(f"run_id={run_context.run_id}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="PQC XR healthcare measurement harness")
     parent = argparse.ArgumentParser(add_help=False)
@@ -103,6 +119,13 @@ def build_parser() -> argparse.ArgumentParser:
     microbench_parser.add_argument("--iterations", type=int, default=None, help="Timed iterations per operation; must be >= 1000")
     microbench_parser.add_argument("--warmup", type=int, default=None, help="Warmup iterations discarded before timing")
     microbench_parser.set_defaults(func=cmd_microbench)
+
+    workload_parser = subparsers.add_parser(
+        "workload",
+        parents=[parent],
+        help="Generate Phase 2a synthetic workload manifest without storing payload bytes",
+    )
+    workload_parser.set_defaults(func=cmd_workload)
 
     return parser
 

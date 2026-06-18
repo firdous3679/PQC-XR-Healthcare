@@ -61,3 +61,53 @@ measurement:
     - p50
     - p95
     - p99
+
+workload:
+  session_length_s: 600.0
+  refresh_rate_hz: 90
+  seed: 20260617
+  classes:
+    pose_tracking:
+      enabled: true
+      arrival: periodic
+      rate_hz: frame_rate
+      target_size_bytes: 64
+      citation_placeholder: "XR pose/update packet sizes and refresh cadences; replace with final literature citation."
+    interaction_event:
+      enabled: true
+      arrival: poisson
+      rate_per_s: 3.0
+      size_model:
+        distribution: bounded_uniform_int
+        min_bytes: 64
+        max_bytes: 512
+      citation_placeholder: "Interactive medical-training event cadence and payload size; replace with final literature citation."
+    twin_asset_delta:
+      enabled: true
+      arrival: periodic
+      interval_s: 5.0
+      size_model:
+        distribution: bounded_lognormal
+        median_bytes: 65536
+        sigma: 1.0
+        min_bytes: 10240
+        max_bytes: 2097152
+      citation_placeholder: "Digital-twin asset delta size/rate model; replace with final literature citation."
+    imaging_payload:
+      enabled: false
+      arrival: periodic
+      interval_s: 30.0
+      size_model:
+        distribution: bounded_lognormal
+        median_bytes: 262144
+        sigma: 1.1
+        min_bytes: 51200
+        max_bytes: 5242880
+      citation_placeholder: "Optional imaging payload size/rate model; replace with final literature citation."
+    session_auth:
+      enabled: true
+      arrival: scheduled
+      initial_time_s: 0.0
+      reauth_interval_s: 300.0
+      target_size_bytes: 512
+      citation_placeholder: "Session authentication/re-authentication cadence; replace with final protocol citation."
