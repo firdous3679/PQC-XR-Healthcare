@@ -125,6 +125,32 @@ Generated Phase 3 paper artifacts:
 - `paper/latency_cdf_data.csv`
 - `paper/latency_cdf.pdf`
 
+Run the Phase 4 repeated experiment matrix:
+
+```bash
+OQS_INSTALL_PATH="$(pwd)/.local/oqs" PATH="$(pwd)/.venv/bin:$PATH" \
+  .venv/bin/python -m pqcxr_harness matrix --config configs/default.yaml
+```
+
+The default Phase 4 config repeats the configured `condition x security_level x refresh_rate x network_profile` cells for 30 ten-minute sessions each. It writes paper-ready aggregate outputs to `paper/` and stores the large compressed raw per-frame trace in the run directory.
+
+Generated Phase 4 paper artifacts:
+
+- `paper/experiment_matrix_session_summary.csv`
+- `paper/experiment_matrix_aggregate.csv`
+- `paper/experiment_matrix_aggregate.tex`
+- `paper/experiment_matrix_coverage.csv`
+- `paper/experiment_matrix_coverage.tex`
+- `paper/EXPERIMENT_MATRIX.md`
+- `paper/RESULTS.md`
+
+Re-aggregate a Phase 4 run from its session summaries:
+
+```bash
+OQS_INSTALL_PATH="$(pwd)/.local/oqs" PATH="$(pwd)/.venv/bin:$PATH" \
+  .venv/bin/python scripts/aggregate_phase4.py results/<phase4-run-id>
+```
+
 ## Framing Guardrail
 
 The harness treats display and tracking latency as a configurable literature-derived constant. It does not measure physical headset motion-to-photon latency. Later phases will report modeled motion-to-photon budget outcomes as:

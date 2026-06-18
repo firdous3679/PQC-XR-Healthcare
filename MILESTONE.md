@@ -214,3 +214,51 @@ Open issues:
 - The default `edge_stress` profile is intentionally near the 20 ms boundary and should be treated as a sensitivity/stress case, not a universal network assumption.
 - Phase 4 must expand this into the full condition x security level x refresh rate x network profile matrix with repeated sessions.
 - Citation placeholders remain for render/network model defaults and the display/tracking constant.
+
+## Phase 4 - Experiment Matrix & Runner
+
+Date: 2026-06-18
+
+Built:
+
+- Added a `matrix` CLI command that repeats the Phase 3 budget model across the configured `condition x security_level x refresh_rate x network_profile` matrix.
+- Enforced the Phase 4 scale rule of at least 30 sessions per matrix cell.
+- Logged deterministic per-session seeds and wrote a session-summary CSV, aggregate CSV/LaTeX table, coverage CSV/LaTeX table, and Markdown matrix summary.
+- Streamed raw per-frame traces to a compressed run-directory CSV so the full frame-level dataset is retained without committing a very large paper artifact.
+- Added `scripts/aggregate_phase4.py` to rebuild aggregate and coverage tables from a Phase 4 session-summary run artifact.
+
+Headline Phase 4 results:
+
+- Default Phase 4 run id: `pqcxr-matrix-20260618T160701Z-5818c99d`.
+- Configured sweep: 3 channel conditions x 3 security levels x 1 refresh rate (`90 Hz`) x 1 network profile (`edge_stress`) = 9 cells.
+- Sessions: 270 total, with 30 ten-minute sessions per cell.
+- Frames: 14,580,000 total, with 1,620,000 frames per cell.
+- Workload messages processed: 15,124,860 total.
+- Workload payload bytes processed: 5,058,719,460 total.
+- Over-budget range across aggregate cells: 49.940% to 50.060%.
+- Highest modeled p99 cell: PQC L5 at 90 Hz/`edge_stress`, p99=23.297 ms.
+- Highest per-frame crypto-overhead p99 in the matrix: PQC L5, p99=0.004375 ms.
+- Raw per-frame trace retained at `results/pqcxr-matrix-20260618T160701Z-5818c99d/experiment_matrix_frame_traces.csv.gz` (380 MB compressed).
+
+Tests:
+
+- `OQS_INSTALL_PATH=/Users/firdous/Documents/PQC-XR-Healthcare/.local/oqs PATH=/Users/firdous/Documents/PQC-XR-Healthcare/.venv/bin:$PATH .venv/bin/python -m pytest`
+- Result: 20 passed.
+- `OQS_INSTALL_PATH=/Users/firdous/Documents/PQC-XR-Healthcare/.local/oqs PATH=/Users/firdous/Documents/PQC-XR-Healthcare/.venv/bin:$PATH .venv/bin/python scripts/aggregate_phase4.py results/pqcxr-matrix-20260618T160701Z-5818c99d --out-dir results/pqcxr-matrix-20260618T160701Z-5818c99d`
+- Result: completed successfully.
+
+Paper artifacts produced:
+
+- `paper/experiment_matrix_session_summary.csv`
+- `paper/experiment_matrix_aggregate.csv`
+- `paper/experiment_matrix_aggregate.tex`
+- `paper/experiment_matrix_coverage.csv`
+- `paper/experiment_matrix_coverage.tex`
+- `paper/EXPERIMENT_MATRIX.md`
+- `paper/RESULTS.md`
+
+Open issues:
+
+- The default Phase 4 config runs a compact 90 Hz/`edge_stress` matrix to keep the checkpoint artifact size manageable; the runner is config-driven and can expand to 72/90/120 Hz and additional network profiles for Phase 5/6.
+- The large raw frame trace is retained in the run directory and not copied into `paper/`; aggregate paper artifacts in `paper/` remain small and directly input-ready.
+- Citation placeholders remain for render/network model defaults and the display/tracking constant.

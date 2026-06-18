@@ -65,3 +65,11 @@ Phase 3 reports modeled motion-to-photon budget values from configurable display
 - pqc L1_L2 at 90 Hz/edge_stress: modeled p50=20.006 ms, p99=23.311 ms, crypto p99=0.003583 ms, over-budget=50.181% (N=54000 frames, threshold=20.0 ms, verdict=over_20ms).
 - pqc L3 at 90 Hz/edge_stress: modeled p50=20.006 ms, p99=23.311 ms, crypto p99=0.003542 ms, over-budget=50.185% (N=54000 frames, threshold=20.0 ms, verdict=over_20ms).
 - pqc L5 at 90 Hz/edge_stress: modeled p50=20.006 ms, p99=23.312 ms, crypto p99=0.004375 ms, over-budget=50.185% (N=54000 frames, threshold=20.0 ms, verdict=over_20ms).
+
+## Phase 4 Experiment Matrix
+
+Phase 4 repeats the modeled XR budget calculation across the configured condition/security/refresh/network matrix with logged session seeds. Values remain modeled budget outputs, not measured physical headset motion-to-photon latencies.
+
+- Matrix coverage: 9 cells, 270 sessions, 14580000 frames, and 15124860 workload messages processed.
+- Over-budget range across aggregate cells: 49.940% to 50.060%.
+- Highest modeled p99 cell: pqc L5 at 90 Hz/edge_stress with p99=23.297 ms.

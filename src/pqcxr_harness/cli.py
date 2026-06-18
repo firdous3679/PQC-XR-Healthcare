@@ -6,6 +6,7 @@ from pathlib import Path
 
 from .config import load_config
 from .environment import capture_environment, write_environment_artifacts
+from .experiment_matrix import run_experiment_matrix
 from .microbench import run_microbenchmark
 from .oqs_discovery import assert_required_mechanisms, discover_mechanisms, write_mechanism_artifacts
 from .run import configure_logging, configure_oqs_environment, make_run_context
@@ -130,6 +131,22 @@ def cmd_xr_session(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_matrix(args: argparse.Namespace) -> int:
+    config, run_context = _common_setup(args.config, "matrix")
+    environment = capture_environment(config, run_context)
+    write_environment_artifacts(config, run_context, environment)
+    session_df, aggregate_df, coverage_df = run_experiment_matrix(config, run_context)
+    print(f"matrix_session_rows={len(session_df)}")
+    print(f"matrix_aggregate_rows={len(aggregate_df)}")
+    print(f"matrix_coverage_rows={len(coverage_df)}")
+    print(f"wrote {Path(config.paper_dir / 'experiment_matrix_session_summary.csv')}")
+    print(f"wrote {Path(config.paper_dir / 'experiment_matrix_aggregate.csv')}")
+    print(f"wrote {Path(config.paper_dir / 'experiment_matrix_coverage.csv')}")
+    print(f"wrote {Path(config.paper_dir / 'EXPERIMENT_MATRIX.md')}")
+    print(f"run_id={run_context.run_id}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="PQC XR healthcare measurement harness")
     parent = argparse.ArgumentParser(add_help=False)
@@ -191,6 +208,13 @@ def build_parser() -> argparse.ArgumentParser:
         help="Run Phase 3 simulated XR session budget model using measured crypto overhead",
     )
     xr_session_parser.set_defaults(func=cmd_xr_session)
+
+    matrix_parser = subparsers.add_parser(
+        "matrix",
+        parents=[parent],
+        help="Run Phase 4 repeated experiment matrix and coverage aggregation",
+    )
+    matrix_parser.set_defaults(func=cmd_matrix)
 
     return parser
 
