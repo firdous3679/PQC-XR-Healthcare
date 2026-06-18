@@ -318,3 +318,44 @@ Open issues:
 - The over-budget heatmap currently has one refresh-rate column because the committed default Phase 4 matrix uses only 90 Hz; the plotting path is ready for 72/90/120 Hz once the config is expanded.
 - Figure captions still contain citation-sensitive wording placeholders indirectly through the workload/render/network model descriptions; Phase 6 must finalize validity and reproducibility documentation.
 - Phase 5 remains a derived analysis over the current hardware/platform run. Absolute modeled latency values are platform/config dependent; relative cryptographic overhead is the intended robust claim.
+
+## Phase 6 - Reproducibility & Validity Docs
+
+Date: 2026-06-18
+
+Built:
+
+- Added `scripts/reproduce_paper.py` as the one-command reproduction driver for the current measured CSV artifacts and for full empirical reruns via `--full-rerun`.
+- Updated `README.md` with quick reproduction, full-rerun instructions, phase commands, and a map of paper artifacts.
+- Finalized `paper/WORKLOAD.md` through the workload generator so reruns preserve the expanded taxonomy, seed/regeneration note, per-class parameters, citation placeholders, and validity statement.
+- Added `paper/THREATS_TO_VALIDITY.md` covering software-only emulation, no physical headset/display/tracking measurement, single-platform timing, workload-model limits, render/network model limits, cryptographic-stack scope, and the relative-overhead claim.
+- Re-ran the default reproduction path from the script to confirm the repository regenerates the paper-facing deterministic artifacts from current measured crypto CSV inputs.
+
+Reproduction confirmation:
+
+- Command: `OQS_INSTALL_PATH=/Users/firdous/Documents/PQC-XR-Healthcare/.local/oqs PATH=/Users/firdous/Documents/PQC-XR-Healthcare/.venv/bin:$PATH .venv/bin/python scripts/reproduce_paper.py --config configs/default.yaml`
+- Tests inside reproduction: 22 passed.
+- Workload rerun id: `pqcxr-workload-20260618T162722Z-6f76e2da`.
+- XR-session rerun id: `pqcxr-xr-session-20260618T162723Z-8458ba2a`.
+- Matrix rerun id: `pqcxr-matrix-20260618T162727Z-15fc6ff3`.
+- Analysis rerun id: `pqcxr-analysis-20260618T162854Z-c1278d5c`.
+- Regenerated matrix coverage: 9 cells, 270 sessions, 14,580,000 frames.
+- Regenerated workload manifest: 56,018 messages and 18,735,998 bytes from seed `20260617`.
+- Regenerated master table: 9 rows; over-budget range 49.940% to 50.060%; maximum recurring per-frame crypto p99 remains PQC L5 at 0.004375 ms.
+
+Paper artifacts produced or finalized:
+
+- `paper/WORKLOAD.md`
+- `paper/WORKLOAD_MANIFEST.json`
+- `paper/THREATS_TO_VALIDITY.md`
+- `paper/ENVIRONMENT.md`
+- `paper/RESULTS.md`
+- `paper/EXPERIMENT_MATRIX.md`
+- regenerated Phase 3/5 vector PDFs in `paper/` and `figures/`
+- `README.md`
+
+Open issues:
+
+- Citation placeholders remain intentionally visible for workload, render, network, and display/tracking assumptions; they must be replaced during manuscript citation finalization.
+- The optional OpenSSL 3.x plus oqs-provider TLS 1.3 handshake anchor remains documented as optional and was not run in the committed artifact set.
+- The default committed matrix remains compact at 90 Hz/`edge_stress`; additional refresh/network profiles can be enabled in YAML for a broader sensitivity sweep.

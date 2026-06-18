@@ -6,7 +6,7 @@ Reproducible measurement harness for:
 
 This repository is organized as a systems/networking measurement harness. It emulates an XR medical-training session in software and measures cryptographic, transport, compute, and modeled budget effects without claiming to measure physical headset motion-to-photon latency.
 
-## Phase 0 Layout
+## Repository Layout
 
 - `src/pqcxr_harness/`: Python package for configuration, run management, OQS discovery, and environment capture.
 - `configs/`: YAML experiment configuration.
@@ -24,7 +24,35 @@ Use Python 3.11+ with a project virtual environment. The current Phase 0 environ
 
 The native library is intentionally outside git. Rebuild it by running the OQS verification command below; the binding will install `liboqs` into the configured `oqs_install_path` if it is missing.
 
-## Phase 0 Commands
+## Quick Reproduction
+
+Create or refresh the Python environment first:
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip install -e .
+```
+
+Regenerate paper tables and figures from the current measured CSV artifacts:
+
+```bash
+OQS_INSTALL_PATH="$(pwd)/.local/oqs" PATH="$(pwd)/.venv/bin:$PATH" \
+  .venv/bin/python scripts/reproduce_paper.py --config configs/default.yaml
+```
+
+This command runs tests, regenerates the workload manifest, reruns the deterministic XR budget/matrix simulations from the existing measured crypto raw samples, and rebuilds the Phase 5 master table and figures. It does not rerun primitive or secure-channel timing.
+
+Full empirical rerun from scratch:
+
+```bash
+OQS_INSTALL_PATH="$(pwd)/.local/oqs" PATH="$(pwd)/.venv/bin:$PATH" \
+  .venv/bin/python scripts/reproduce_paper.py --config configs/default.yaml --full-rerun
+```
+
+The full rerun executes tests, mechanism discovery, primitive microbenchmarks, workload generation, secure-channel timing, XR budget simulation, experiment matrix, and Phase 5 analysis. Because it repeats empirical timing, the resulting latency values can differ from the committed baseline on a busy or thermally different machine.
+
+## Phase Commands
 
 Create or refresh the environment:
 
@@ -176,6 +204,18 @@ Generated Phase 5 paper artifacts:
 - `paper/payload_byte_overhead.pdf`
 - `paper/captions.md`
 - `paper/RESULTS.md`
+
+## Paper Directory
+
+The `paper/` directory contains the manuscript-facing artifacts:
+
+- `ENVIRONMENT.md`, `environment.csv`, `environment.tex`: experimental setup table.
+- `WORKLOAD.md`, `WORKLOAD_MANIFEST.*`: workload description, seed, parameters, and totals.
+- `THREATS_TO_VALIDITY.md`: validity limits and scope of claims.
+- `RESULTS.md`: drop-in headline sentences with exact values, units, N, and statistic type context.
+- `*_costs.csv` and `*.tex`: primitive, handshake, per-message, and matrix tables.
+- `master_results_table.csv` and `master_results_table.tex`: final Phase 5 master table.
+- `*_data.csv` files beside each figure PDF: plotted data behind every figure.
 
 ## Framing Guardrail
 

@@ -6,7 +6,7 @@ The matrix runner repeats the modeled XR session budget calculation with logged 
 - Total sessions: 270
 - Total frames: 14580000
 - Total workload messages processed: 15124860
-- Raw per-frame trace: `/Users/firdous/Documents/PQC-XR-Healthcare/results/pqcxr-matrix-20260618T160701Z-5818c99d/experiment_matrix_frame_traces.csv.gz`
+- Raw per-frame trace: `/Users/firdous/Documents/PQC-XR-Healthcare/results/pqcxr-matrix-20260618T162727Z-15fc6ff3/experiment_matrix_frame_traces.csv.gz`
 
 | Condition | Level | Hz | Network | Sessions | Frames | Over-budget % | Verdict |
 |---|---|---:|---|---:|---:|---:|---|

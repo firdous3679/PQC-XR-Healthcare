@@ -1,4 +1,58 @@
 {
+  "configured_classes": {
+    "imaging_payload": {
+      "arrival": "periodic",
+      "citation_placeholder": "Optional imaging payload size/rate model; replace with final literature citation.",
+      "enabled": false,
+      "interval_s": 30.0,
+      "size_model": {
+        "distribution": "bounded_lognormal",
+        "max_bytes": 5242880,
+        "median_bytes": 262144,
+        "min_bytes": 51200,
+        "sigma": 1.1
+      }
+    },
+    "interaction_event": {
+      "arrival": "poisson",
+      "citation_placeholder": "Interactive medical-training event cadence and payload size; replace with final literature citation.",
+      "enabled": true,
+      "rate_per_s": 3.0,
+      "size_model": {
+        "distribution": "bounded_uniform_int",
+        "max_bytes": 512,
+        "min_bytes": 64
+      }
+    },
+    "pose_tracking": {
+      "arrival": "periodic",
+      "citation_placeholder": "XR pose/update packet sizes and refresh cadences; replace with final literature citation.",
+      "enabled": true,
+      "rate_hz": "frame_rate",
+      "target_size_bytes": 64
+    },
+    "session_auth": {
+      "arrival": "scheduled",
+      "citation_placeholder": "Session authentication/re-authentication cadence; replace with final protocol citation.",
+      "enabled": true,
+      "initial_time_s": 0.0,
+      "reauth_interval_s": 300.0,
+      "target_size_bytes": 512
+    },
+    "twin_asset_delta": {
+      "arrival": "periodic",
+      "citation_placeholder": "Digital-twin asset delta size/rate model; replace with final literature citation.",
+      "enabled": true,
+      "interval_s": 5.0,
+      "size_model": {
+        "distribution": "bounded_lognormal",
+        "max_bytes": 2097152,
+        "median_bytes": 65536,
+        "min_bytes": 10240,
+        "sigma": 1.0
+      }
+    }
+  },
   "per_class": [
     {
       "count": 1897,

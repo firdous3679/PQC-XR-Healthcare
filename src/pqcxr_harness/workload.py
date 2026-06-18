@@ -103,6 +103,7 @@ def build_workload_manifest(config: HarnessConfig, records: list[WorkloadRecord]
         "total_bytes": sum(record.size_bytes for record in records),
         "stored_payload_bytes": 0,
         "regeneration_note": "Payload bytes are generated procedurally from the seed and YAML parameters; generated payloads are not stored.",
+        "configured_classes": workload["classes"],
         "per_class": per_class,
     }
 
@@ -286,40 +287,98 @@ def _pad_payload(rng: np.random.Generator, header: bytes, target_size: int) -> b
 
 
 def _build_workload_md(manifest: dict[str, Any]) -> str:
+    stats_by_class = {item["message_class"]: item for item in manifest["per_class"]}
+    configured_classes = manifest.get("configured_classes") or {
+        item["message_class"]: item["parameters"] for item in manifest["per_class"]
+    }
     lines = [
         "# Synthetic XR Workload",
         "",
-        "The workload is a procedural, seed-driven emulation of an XR medical-training data stream. It stores only the seed, YAML parameters, and aggregate manifest; generated payload bytes are regenerated on demand and are not stored. No PHI, patient data, or human-subject data are used.",
+        "This workload is a procedural, seed-driven emulation of an XR medical-training data stream. It stores the seed, YAML parameters, aggregate manifest, and per-class totals; generated payload bytes are regenerated on demand and are not stored. No PHI, patient data, or human-subject data are used.",
         "",
-        "The workload models message size and cadence, not clinical semantics. Crypto overhead in later phases depends on payload size, message rate, and channel condition, not on payload meaning.",
+        "The workload models message size and cadence, not clinical semantics. Crypto overhead in this harness depends on payload size, message rate, channel condition, and enabled cryptographic operations, not on the medical meaning of the payload bytes.",
+        "",
+        "## Regeneration Inputs",
         "",
         f"- Seed: `{manifest['seed']}`",
         f"- Session length: {manifest['session_length_s']:.2f} s",
         f"- Refresh rate: {manifest['refresh_rate_hz']:.0f} Hz",
-        f"- Total messages: {manifest['total_message_count']}",
-        f"- Total bytes: {manifest['total_bytes']}",
+        f"- Total messages: {manifest['total_message_count']:,}",
+        f"- Total bytes: {manifest['total_bytes']:,}",
+        f"- Stored payload bytes: {manifest.get('stored_payload_bytes', 0):,}",
+        "- Config source: `configs/default.yaml`",
+        "- Manifest files: `paper/WORKLOAD_MANIFEST.json`, `paper/WORKLOAD_MANIFEST.csv`, `paper/WORKLOAD_MANIFEST.tex`",
         "",
-        "| Class | Count | Total bytes | Mean size B | Min B | Max B | Citation placeholder |",
-        "|---|---:|---:|---:|---:|---:|---|",
+        "Use this command to regenerate the manifest and workload description from the recorded seed and YAML parameters:",
+        "",
+        "```bash",
+        'OQS_INSTALL_PATH="$(pwd)/.local/oqs" PATH="$(pwd)/.venv/bin:$PATH" \\',
+        "  .venv/bin/python -m pqcxr_harness workload --config configs/default.yaml",
+        "```",
+        "",
+        "Determinism is tested by comparing message class, scheduled time, payload size, and SHA-256 payload hash for repeated generation with the same seed.",
+        "",
+        "## Message Taxonomy",
+        "",
+        "| Class | Arrival model | Size model | Count | Total bytes | Mean B | Min B | Max B | Citation placeholder |",
+        "|---|---|---|---:|---:|---:|---:|---:|---|",
     ]
-    for item in manifest["per_class"]:
-        params = item["parameters"]
+    for message_class, params in configured_classes.items():
+        item = stats_by_class.get(message_class)
+        count = int(item["count"]) if item else 0
+        total_bytes = int(item["total_bytes"]) if item else 0
+        mean_size = f"{item['mean_size_bytes']:,.2f}" if item else "n/a"
+        min_size = f"{int(item['min_size_bytes']):,}" if item else "n/a"
+        max_size = f"{int(item['max_size_bytes']):,}" if item else "n/a"
         lines.append(
-            f"| {item['message_class']} | {item['count']} | {item['total_bytes']} | "
-            f"{item['mean_size_bytes']:.2f} | {item['min_size_bytes']} | {item['max_size_bytes']} | "
-            f"{params.get('citation_placeholder', 'TBD')} |"
+            f"| `{message_class}` | {_arrival_description(message_class, params, manifest)} | "
+            f"{_size_description(message_class, params)} | {count:,} | {total_bytes:,} | {mean_size} | "
+            f"{min_size} | {max_size} | {params.get('citation_placeholder', 'TBD')} |"
         )
     lines.extend(
         [
             "",
-            "## Regeneration",
-            "",
-            "Use `python -m pqcxr_harness workload --config configs/default.yaml` with the recorded seed and YAML parameters to regenerate the identical message sequence. Determinism is tested by comparing message class, scheduled time, payload size, and SHA-256 payload hash for repeated generation with the same seed.",
-            "",
             "## Validity Statement",
             "",
-            "This synthetic workload is intended for networking/QoS feasibility measurement. It captures representative packet classes, rates, and size distributions for a simulated XR session, but it does not model full application semantics, real clinical content, or a complete headset/network stack.",
+            "This synthetic workload is intended for networking/QoS feasibility measurement. It captures configurable packet classes, rates, and size distributions for a simulated XR session, but it does not model full application semantics, real clinical content, user behavior, physical headset tracking, display scanout, rendering-engine internals, or a complete production network stack.",
+            "",
+            "The robust comparison target is relative cryptographic overhead across classical, PQC, and hybrid channel conditions under the same regenerated message stream. Absolute modeled latency values are platform- and configuration-dependent.",
             "",
         ]
     )
     return "\n".join(lines)
+
+
+def _arrival_description(message_class: str, params: dict[str, Any], manifest: dict[str, Any]) -> str:
+    arrival = params.get("arrival", "")
+    if message_class == "pose_tracking":
+        return f"Periodic at frame rate, {manifest['refresh_rate_hz']:.0f} Hz"
+    if arrival == "poisson":
+        return f"Poisson arrivals, lambda={float(params['rate_per_s']):.1f} events/s"
+    if arrival == "periodic":
+        return f"Periodic every {float(params['interval_s']):.1f} s"
+    if arrival == "scheduled":
+        return f"Scheduled at session start and every {float(params['reauth_interval_s']):.1f} s"
+    return str(arrival or "configured")
+
+
+def _size_description(message_class: str, params: dict[str, Any]) -> str:
+    if params.get("enabled") is False:
+        prefix = "Disabled in the default run; "
+    else:
+        prefix = ""
+    if "target_size_bytes" in params:
+        if message_class == "pose_tracking":
+            return f"{prefix}Struct-packed timestamp, position[3], quaternion[4], frame id, user id, padded to {int(params['target_size_bytes'])} B"
+        return f"{prefix}Struct-packed timestamp/auth id/nonce, padded to {int(params['target_size_bytes'])} B"
+    model = params.get("size_model", {})
+    distribution = model.get("distribution", "")
+    if distribution == "bounded_uniform_int":
+        return f"{prefix}Struct-packed timestamp/event ids plus bounded uniform padding, {int(model['min_bytes'])}-{int(model['max_bytes'])} B"
+    if distribution == "bounded_lognormal":
+        return (
+            f"{prefix}Struct-packed object/version header plus bounded lognormal payload, "
+            f"median={int(model['median_bytes'])} B, sigma={float(model['sigma']):.1f}, "
+            f"range {int(model['min_bytes'])}-{int(model['max_bytes'])} B"
+        )
+    return prefix + "configured"
