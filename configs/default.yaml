@@ -129,3 +129,22 @@ secure_channel:
     key_bytes: 32
     nonce_bytes: 12
     tag_bytes: 16
+
+xr_session:
+  seed: 20260618
+  refresh_rates_hz:
+    - 90
+  crypto_raw_samples_csv: "paper/per_frame_crypto_raw_samples.csv"
+  render_time_model:
+    distribution: clipped_normal
+    mean_ms: 6.0
+    std_ms: 1.0
+    min_ms: 3.0
+    max_ms: 11.0
+    citation_placeholder: "XR render-time model placeholder; replace with final literature or simulator rationale."
+  network_profiles:
+    edge_stress:
+      rtt_ms: 8.0
+      jitter_std_ms: 1.0
+      min_one_way_ms: 0.0
+      citation_placeholder: "Near-threshold edge/offload stress profile; replace with final network-profile citation or sensitivity rationale."

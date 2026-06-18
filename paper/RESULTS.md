@@ -51,3 +51,17 @@ Phase 2 composes session-establishment and AEAD data-protection paths over the P
 - pqc L1_L2 AEAD over workload: round-trip p50=0.001333 ms, p95=0.001542 ms, p99=0.002042 ms (N=56018 messages, overhead=28.00 B/message).
 - pqc L3 AEAD over workload: round-trip p50=0.001292 ms, p95=0.001542 ms, p99=0.002000 ms (N=56018 messages, overhead=28.00 B/message).
 - pqc L5 AEAD over workload: round-trip p50=0.001333 ms, p95=0.001750 ms, p99=0.002583 ms (N=56018 messages, overhead=28.00 B/message).
+
+## Phase 3 XR Session Budget Model
+
+Phase 3 reports modeled motion-to-photon budget values from configurable display/tracking, render, and network terms plus measured Phase 2 crypto overhead. These are not measured physical headset motion-to-photon latencies.
+
+- classical L1_L2 at 90 Hz/edge_stress: modeled p50=20.006 ms, p99=23.311 ms, crypto p99=0.003750 ms, over-budget=50.180% (N=54000 frames, threshold=20.0 ms, verdict=over_20ms).
+- classical L3 at 90 Hz/edge_stress: modeled p50=20.006 ms, p99=23.311 ms, crypto p99=0.003666 ms, over-budget=50.180% (N=54000 frames, threshold=20.0 ms, verdict=over_20ms).
+- classical L5 at 90 Hz/edge_stress: modeled p50=20.006 ms, p99=23.311 ms, crypto p99=0.003542 ms, over-budget=50.181% (N=54000 frames, threshold=20.0 ms, verdict=over_20ms).
+- hybrid L1_L2 at 90 Hz/edge_stress: modeled p50=20.006 ms, p99=23.311 ms, crypto p99=0.003667 ms, over-budget=50.181% (N=54000 frames, threshold=20.0 ms, verdict=over_20ms).
+- hybrid L3 at 90 Hz/edge_stress: modeled p50=20.006 ms, p99=23.311 ms, crypto p99=0.003625 ms, over-budget=50.183% (N=54000 frames, threshold=20.0 ms, verdict=over_20ms).
+- hybrid L5 at 90 Hz/edge_stress: modeled p50=20.006 ms, p99=23.311 ms, crypto p99=0.003583 ms, over-budget=50.183% (N=54000 frames, threshold=20.0 ms, verdict=over_20ms).
+- pqc L1_L2 at 90 Hz/edge_stress: modeled p50=20.006 ms, p99=23.311 ms, crypto p99=0.003583 ms, over-budget=50.181% (N=54000 frames, threshold=20.0 ms, verdict=over_20ms).
+- pqc L3 at 90 Hz/edge_stress: modeled p50=20.006 ms, p99=23.311 ms, crypto p99=0.003542 ms, over-budget=50.185% (N=54000 frames, threshold=20.0 ms, verdict=over_20ms).
+- pqc L5 at 90 Hz/edge_stress: modeled p50=20.006 ms, p99=23.312 ms, crypto p99=0.004375 ms, over-budget=50.185% (N=54000 frames, threshold=20.0 ms, verdict=over_20ms).

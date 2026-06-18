@@ -110,6 +110,21 @@ Generated Phase 2 paper artifacts:
 - `paper/per_frame_crypto_raw_samples.csv`
 - `paper/RESULTS.md`
 
+Run the Phase 3 XR session budget model:
+
+```bash
+OQS_INSTALL_PATH="$(pwd)/.local/oqs" PATH="$(pwd)/.venv/bin:$PATH" \
+  .venv/bin/python -m pqcxr_harness xr-session --config configs/default.yaml
+```
+
+Generated Phase 3 paper artifacts:
+
+- `paper/frame_latency_traces.csv`
+- `paper/over_budget_rates.csv`
+- `paper/over_budget_rates.tex`
+- `paper/latency_cdf_data.csv`
+- `paper/latency_cdf.pdf`
+
 ## Framing Guardrail
 
 The harness treats display and tracking latency as a configurable literature-derived constant. It does not measure physical headset motion-to-photon latency. Later phases will report modeled motion-to-photon budget outcomes as:

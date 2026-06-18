@@ -11,6 +11,7 @@ from .oqs_discovery import assert_required_mechanisms, discover_mechanisms, writ
 from .run import configure_logging, configure_oqs_environment, make_run_context
 from .secure_channel import run_secure_channel_benchmark
 from .workload import write_workload_artifacts
+from .xr_session import run_xr_session_simulation
 
 
 def _common_setup(config_path: str, label: str):
@@ -113,6 +114,22 @@ def cmd_secure_channel(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_xr_session(args: argparse.Namespace) -> int:
+    config, run_context = _common_setup(args.config, "xr-session")
+    environment = capture_environment(config, run_context)
+    write_environment_artifacts(config, run_context, environment)
+    trace_df, summary_df = run_xr_session_simulation(config, run_context)
+    print(f"frame_trace_rows={len(trace_df)}")
+    print(f"summary_rows={len(summary_df)}")
+    print(f"wrote {Path(config.paper_dir / 'frame_latency_traces.csv')}")
+    print(f"wrote {Path(config.paper_dir / 'over_budget_rates.csv')}")
+    print(f"wrote {Path(config.paper_dir / 'over_budget_rates.tex')}")
+    print(f"wrote {Path(config.paper_dir / 'latency_cdf.pdf')}")
+    print(f"wrote {Path(config.paper_dir / 'RESULTS.md')}")
+    print(f"run_id={run_context.run_id}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="PQC XR healthcare measurement harness")
     parent = argparse.ArgumentParser(add_help=False)
@@ -167,6 +184,13 @@ def build_parser() -> argparse.ArgumentParser:
         help="Warmup handshakes discarded before timing",
     )
     secure_channel_parser.set_defaults(func=cmd_secure_channel)
+
+    xr_session_parser = subparsers.add_parser(
+        "xr-session",
+        parents=[parent],
+        help="Run Phase 3 simulated XR session budget model using measured crypto overhead",
+    )
+    xr_session_parser.set_defaults(func=cmd_xr_session)
 
     return parser
 

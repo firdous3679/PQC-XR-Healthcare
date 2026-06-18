@@ -169,3 +169,48 @@ Open issues:
 - Optional per-message signing is implemented as a configuration path but remains disabled in the default Phase 2 run.
 - The OpenSSL 3.x + oqs-provider TLS 1.3 empirical anchor remains optional and was not run in this phase.
 - These are measured channel-processing costs only; Phase 3 must combine them with configurable display/tracking, render, and network models before any 20 ms budget verdict.
+
+## Phase 3 - Simulated XR Session Loop & Budget Model
+
+Date: 2026-06-18
+
+Built:
+
+- Added a simulated XR session budget model that aggregates measured Phase 2 per-message crypto samples into frame ticks.
+- Added configurable refresh-rate, render-time, and network-profile models.
+- Computed `modeled_motion_to_photon_ms = display_tracking_const + render_time_model + network_latency + measured_crypto_overhead`.
+- Flagged every frame over/under the 20 ms threshold and wrote per-frame traces plus aggregate over-budget rates.
+- Generated CDF data and a vector PDF latency CDF figure sized for IEEE single-column use.
+- Preserved the absolute/relative framing: outputs say modeled motion-to-photon and explicitly do not claim physical headset latency measurement.
+
+Headline Phase 3 results:
+
+- Default Phase 3 run: 90 Hz, `edge_stress` network profile, 54,000 frames per condition/security level.
+- Frame trace rows: 486,000.
+- Summary rows: 9.
+- The configured stress profile centers the non-crypto path near the 20 ms threshold, so over-budget rates are about 50.18% for all crypto conditions.
+- Highest modeled p99: PQC L5 at 23.312 ms.
+- Highest crypto-overhead p99 after per-frame aggregation: 0.004375 ms.
+- PQC L3 modeled p50/p99: 20.006 ms / 23.311 ms, over-budget 50.185%.
+- Hybrid L3 modeled p50/p99: 20.006 ms / 23.311 ms, over-budget 50.183%.
+
+Tests:
+
+- `OQS_INSTALL_PATH=/Users/firdous/Documents/PQC-XR-Healthcare/.local/oqs PATH=/Users/firdous/Documents/PQC-XR-Healthcare/.venv/bin:$PATH .venv/bin/python -m pytest`
+- Result: 19 passed.
+
+Paper artifacts produced:
+
+- `paper/frame_latency_traces.csv`
+- `paper/over_budget_rates.csv`
+- `paper/over_budget_rates.tex`
+- `paper/latency_cdf_data.csv`
+- `paper/latency_cdf.pdf`
+- `figures/latency_cdf.pdf`
+- `paper/RESULTS.md`
+
+Open issues:
+
+- The default `edge_stress` profile is intentionally near the 20 ms boundary and should be treated as a sensitivity/stress case, not a universal network assumption.
+- Phase 4 must expand this into the full condition x security level x refresh rate x network profile matrix with repeated sessions.
+- Citation placeholders remain for render/network model defaults and the display/tracking constant.
