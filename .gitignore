@@ -1,4 +1,9 @@
-.DS_Store
+.venv/
+.local/
 __pycache__/
-*.pyc
-.env
+.pytest_cache/
+*.egg-info/
+*.py[cod]
+.DS_Store
+results/*
+!results/.gitkeep

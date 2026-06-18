@@ -1,0 +1,64 @@
+project:
+  title: "Quantum-Safe Without the Nausea"
+  study_type: "software-emulated systems/networking measurement"
+
+paths:
+  results_dir: "results"
+  paper_dir: "paper"
+  figures_dir: "figures"
+  oqs_install_path: ".local/oqs"
+
+run:
+  run_id_prefix: "phase0"
+  seed: 20260617
+  structured_log_name: "run.jsonl"
+
+environment:
+  pin_cpu_core: null
+  notes:
+    - "Absolute latency is platform-dependent; relative cryptographic overhead is the robust comparison."
+    - "No physical headset/display/tracking path is measured by this harness."
+
+budget_model:
+  threshold_ms: 20.0
+  display_tracking_const_ms: 10.0
+  display_tracking_const_source:
+    citation_key: "Abrash2014SteamDevDays"
+    note: "Configurable literature-derived placeholder for non-measured display/tracking contribution; verify exact citation text during manuscript citation pass."
+    url: "https://media.steampowered.com/apps/abrashblog/Abrash%20Dev%20Days%202014.pdf"
+
+mechanisms:
+  kem:
+    required:
+      - "ML-KEM-512"
+      - "ML-KEM-768"
+      - "ML-KEM-1024"
+  sig:
+    required:
+      - "ML-DSA-44"
+      - "ML-DSA-65"
+      - "ML-DSA-87"
+  pairings:
+    L1_L2:
+      kem: "ML-KEM-512"
+      sig: "ML-DSA-44"
+    L3:
+      kem: "ML-KEM-768"
+      sig: "ML-DSA-65"
+      hybrid_kem: "ML-KEM-768"
+    L5:
+      kem: "ML-KEM-1024"
+      sig: "ML-DSA-87"
+
+measurement:
+  primitive_iterations_min: 1000
+  warmup_iterations: 100
+  clock: "time.perf_counter_ns"
+  statistics:
+    - mean
+    - std
+    - cv
+    - p50
+    - p95
+    - p99
+
